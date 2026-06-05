@@ -4,6 +4,7 @@ from distance import estimate_distance
 from direction import get_direction
 from voice import speak
 import time
+from alerts import create_message
 
 cap = cv2.VideoCapture(0)
 last_spoken = {}
@@ -37,16 +38,9 @@ while True:
 
         name = result.names[class_id]
 
-        label = (
-            f"{name} is {distance} "
-            f"on {direction}"                
-                 )
         
-        message = (
-            f"{name} is "
-            f"{distance} "
-            f"on {direction}"
-        )
+        message = create_message(name, distance, direction)
+        label = message
         current_time = time.time()
         if name not in last_spoken:
             print("FIRST TIME:", message)
